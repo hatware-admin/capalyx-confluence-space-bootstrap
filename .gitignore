@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────
+# Atlassian Forge
+.forge/
+.forge/*
+.tmp/
+tmp/
+
+# Forge build & bundle output
+static/*/build/
+static/*/dist/
+static/*/out/
+build/
+dist/
+out/
+
+# ─────────────────────────────────────────────
+# Node / Package Managers
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ─────────────────────────────────────────────
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ─────────────────────────────────────────────
+# Environment Variables & Secrets
+.env
+.env.*
+*.local
+
+# Local credential files
+credentials.json
+secrets.json
+
+# ─────────────────────────────────────────────
+# Source Maps
+*.map
+
+# ─────────────────────────────────────────────
+# OS Generated Files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─────────────────────────────────────────────
+# Editor / IDE Files
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.iml
+
+# ─────────────────────────────────────────────
+# Test Artifacts
+TEST*.xml
+coverage/
+
+# ─────────────────────────────────────────────
+# Temporary / Cache
+.cache/
+*.tmp
+*.swp
+*.swo

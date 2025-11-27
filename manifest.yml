@@ -1,0 +1,21 @@
+modules:
+  confluence:globalPage:
+    - key: capalyx-space-bootstrap-v2-global-page
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Capalyx Space Bootstrap v2
+      route: capalyx-space-bootstrap-v2
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/29a94970-ed27-450f-8510-b296420668aa
