@@ -1,36 +1,264 @@
-# Forge Hello World
+# Capalyx – Confluence Space Bootstrap
 
-This project contains a Forge app written in Javascript that displays `Hello World!` in a Confluence global page.
+This project automates the creation and initialization of the **Capalyx Confluence space**, including pages, structure, and bootstrap content. It is designed to run as an **Atlassian Forge app** and can be executed in **dry-run** or **live** mode.
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
+---
 
-## Requirements
+## 🚀 Purpose
 
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
+The goal of this project is to:
 
-## Quick start
+- Automatically create a Confluence space for **Capalyx**
+- Scaffold standard pages (Home, Architecture, Runbooks, ADRs, etc.)
+- Enforce consistent structure across environments
+- Support safe testing via **dry-run mode**
 
-- Modify your app frontend by editing the `src/frontend/index.jsx` file.
+---
 
-- Modify your app backend by editing the `src/resolvers/index.js` file to define resolver functions. See [Forge resolvers](https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/) for documentation on resolver functions.
+## 🧱 Architecture Overview
 
-- Build and deploy your app by running:
+This project is built using:
+
+- Atlassian **Forge**
+- Forge **UI Kit v2 (React)**
+- Forge **Resolvers**
+- Confluence REST APIs
+
+Key components:
+
+| Component     | Purpose                    |
+|--------------|----------------------------|
+| `index.jsx`  | UI frontend                |
+| `src/index.js` | Forge resolver           |
+| `manifest.yml` | App configuration        |
+| Helper modules | Bootstrap logic          |
+
+---
+
+## 📁 Project Structure
+
 ```
-forge deploy
+capalyx-confluence-bootstrap/
+├── src/
+│   └── index.js          # Forge resolver logic
+├── static/
+│   └── app/
+│       └── index.jsx     # UI Kit v2 frontend
+├── manifest.yml
+├── package.json
+└── README.md
 ```
 
-- Install your app in an Atlassian site by running:
-```
-forge install
+---
+
+## ⚙️ Setup
+
+### 1. Install Dependencies
+
+```bash
+npm install
 ```
 
-- Develop your app by running `forge tunnel` to proxy invocations locally:
+### 2. Login to Forge
+
+```bash
+forge login
 ```
+
+### 3. Register the App
+
+\`\`\bash
+forge register
+\`\`\`
+
+---
+
+## ▶️ Running the App
+
+### Local Development
+
+```bash
 forge tunnel
 ```
 
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
+### Deploy to Confluence
 
+```bash
+forge deploy
+forge install
+```
+
+---
+
+## 🧪 Dry Run Mode
+
+The UI provides a **Dry Run** toggle.
+
+When enabled:
+
+- ✅ No real pages are created  
+- ✅ API calls are simulated  
+- ✅ Output is shown as JSON preview  
+
+This is ideal for testing new structures safely.
+
+---
+
+## 🏗 Real Execution Mode
+
+When dry-run is disabled, the app will:
+
+- Create the Capalyx space (if missing)
+- Generate parent pages
+- Create child page trees
+- Log all actions in the response output
+
+---
+
+## 🔐 Permissions
+
+The app requires the following scopes (defined in `manifest.yml`):
+
+- `read:confluence-space.summary`
+- `write:confluence-content`
+- `manage:confluence-configuration`
+
+Make sure these are granted when installing the app.
+
+---
+
+## 🧩 Configuration
+
+You can configure:
+
+- Space key
+- Space name
+- Initial page hierarchy
+- Bootstrap content templates
+
+Configuration typically lives in:
+
+```text
+src/config.js
+```
+
+Example (conceptual):
+
+```js
+export const SPACE_CONFIG = {
+  key: "CPX",
+  name: "Capalyx",
+  pages: [
+    { title: "Home", children: [
+      { title: "Architecture" },
+      { title: "Runbooks" },
+      { title: "ADRs" },
+      { title: "Onboarding" }
+    ] }
+  ]
+};
+```
+
+---
+
+## 🧯 Troubleshooting
+
+### 1. Error: "Element type is invalid"
+
+Usually caused by missing or incorrect React exports.
+
+- Make sure your UI entry file exports a default component:
+
+  ```js
+  const App = () => {
+    // ...
+  };
+
+  export default App;
+  ```
+
+### 2. Error: "unknown component pre"
+
+UI Kit v2 does not support raw `<pre>` tags.
+
+- Replace with supported components such as:
+  - `<Text />`
+  - `<Code />`
+  - `<Inline />`
+
+or use a Forge-supported code component instead of plain `<pre>`.
+
+### 3. Changes not reflected while tunneling
+
+Try:
+
+```bash
+forge deploy
+forge install --upgrade
+```
+
+Then restart:
+
+```bash
+forge tunnel
+```
+
+---
+
+## ✅ Example Dry-Run Output
+
+Example JSON response from the resolver in **dry-run** mode:
+
+```json
+{
+  "ok": true,
+  "dryRun": true,
+  "spaceKey": "CPX",
+  "actions": [
+    "Would create space CPX (Capalyx)",
+    "Would create Home page",
+    "Would create Architecture page",
+    "Would create Runbooks page",
+    "Would create ADRs page"
+  ]
+}
+```
+
+---
+
+## 🧭 Roadmap
+
+Planned improvements:
+
+- Page template versioning
+- Multi-space support (e.g., per environment or team)
+- Content localization
+- Diff-based updates (update only changed sections)
+- Optional tagging of bootstrap pages for easy cleanup
+
+---
+
+## 🤝 Contributing
+
+1. Create a feature branch:
+
+   ```bash
+   git checkout -b feat/cpx-123-improve-bootstrap
+   ```
+
+2. Commit changes:
+
+   ```bash
+   git commit -m "feat(CPX-123): improve confluence space bootstrap structure"
+   ```
+
+3. Push and open a PR:
+   - Use a descriptive title
+   - Link to the relevant JIRA ticket (e.g., \`CPX-123\`)
+   - Add screenshots or sample JSON output for UI / behavior changes
+
+---
+
+## 📄 License
+
+MIT © Hatware / Capalyx
